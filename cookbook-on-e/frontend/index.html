@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/home.js" type="module" defer></script>
+    <title>CookBook on E</title>
+  </head>
+
+  <body>
+    <!-- Header / Navigation -->
+    <header class="header">
+      <nav class="nav container">
+        <a class="nav__logo" href="index.html">CookBook on E</a>
+        <ul class="nav__links">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="browse.html">Browse Recipes</a></li>
+          <li><a class="nav__link" href="random.html">Random Recipe</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="container hero__content">
+          <h1 id="heroTitle" class="hero__title">
+            Discover Delicious Meals Instantly
+          </h1>
+
+          <p class="hero__subtitle">
+            Find recipes, explore categories, and learn to cook anything.
+          </p>
+
+          <!-- Search Form -->
+          <form class="searchBar" id="searchForm">
+            <label class="srOnly" for="searchInput">Search meals</label>
+            <input
+              id="searchInput"
+              class="searchBar__input"
+              type="text"
+              placeholder="Search meals (e.g., chicken)"
+              autocomplete="off"
+            />
+            <button class="searchBar__btn" type="submit">Search</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section class="categories" aria-labelledby="categoriesTitle">
+        <div class="container">
+          <h2 id="categoriesTitle" class="section__title">
+            Browse by Category
+          </h2>
+          <div class="categories__grid" id="categoriesGrid"></div>
+        </div>
+      </section>
+
+      <!-- Featured Random Meal -->
+      <section class="featured" aria-labelledby="featuredTitle">
+        <div class="container">
+          <h2 id="featuredTitle" class="section__title">
+            Featured Random Meal
+          </h2>
+          <article class="featuredCard" id="featuredMeal"></article>
+        </div>
+      </section>
+
+      <!-- Popular Recipes -->
+      <section class="popular" aria-labelledby="popularTitle">
+        <div class="container">
+          <div class="popular__header">
+            <h2 id="popularTitle" class="section__title">Popular Recipes</h2>
+            <a class="popular__viewAll" href="browse.html">View All →</a>
+          </div>
+          <div class="popular__grid" id="popularGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__content">
+        <p class="footer__text">© <span id="year"></span> CookBook on E</p>
+      </div>
+    </footer>
+
+    <!-- CATEGORY CARD TEMPLATE -->
+    <template id="category-template">
+      <div class="categoryCard">
+        <img class="categoryCard__img" alt="" />
+        <p class="categoryCard__name"></p>
+      </div>
+    </template>
+
+    <!-- FEATURED MEAL TEMPLATE -->
+    <template id="featured-template">
+      <div class="featuredCard__wrapper">
+        <div class="featuredCard__imgWrapper">
+          <img class="featuredCard__img" alt="" />
+        </div>
+        <div class="featuredCard__content">
+          <div class="featuredCard__tags"></div>
+          <h3 class="featuredCard__title"></h3>
+          <p class="featuredCard__desc"></p>
+          <button class="featuredCard__btn">View Recipe</button>
+        </div>
+      </div>
+    </template>
+
+    <!-- POPULAR RECIPE TEMPLATE -->
+    <template id="popular-template">
+      <div class="recipeCard">
+        <img class="recipeCard__img" alt="" />
+        <div class="recipeCard__info">
+          <h3 class="recipeCard__title"></h3>
+          <p class="recipeCard__meta"></p>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
