@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/browse.js" type="module" defer></script>
+    <title>Browse Recipes — CookBook on E</title>
+  </head>
+
+  <body>
+    <!-- Header / Navigation -->
+    <header class="header">
+      <nav class="nav container">
+        <a class="nav__logo" href="index.html">CookBook on E</a>
+        <ul class="nav__links">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link nav__link--active" href="browse.html">Browse Recipes</a></li>
+          <li><a class="nav__link" href="random.html">Random Recipe</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="browseHero" aria-labelledby="browseTitle">
+        <div class="container browseHero__content">
+          <h1 id="browseTitle" class="browseHero__title">Browse Recipes</h1>
+          <p class="browseHero__subtitle">
+            Explore our collection of delicious recipes
+          </p>
+        </div>
+      </section>
+
+      <!-- Filters Section -->
+      <section class="filters" aria-label="Recipe Filters">
+        <div class="container filters__wrapper">
+          <form id="filtersForm" class="filters__form" autocomplete="off">
+            <!-- Search -->
+            <div class="filters__group">
+              <label for="searchInput" class="srOnly">Search recipes</label>
+              <input
+                id="searchInput"
+                type="text"
+                class="filters__input"
+                placeholder="Search recipes..."
+              />
+            </div>
+
+            <!-- Category -->
+            <div class="filters__group">
+              <label class="srOnly" for="categorySelect">Filter by Category</label>
+              <select id="categorySelect" class="filters__select">
+                <option value="All">All Categories</option>
+              </select>
+            </div>
+
+            <!-- Sort -->
+            <div class="filters__group">
+              <label class="srOnly" for="sortSelect">Sort recipes</label>
+              <select id="sortSelect" class="filters__select">
+                <option value="A-Z">Sort: A–Z</option>
+                <option value="Z-A">Sort: Z–A</option>
+              </select>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Recipes Grid -->
+      <section class="browseResults" aria-labelledby="resultsTitle">
+        <div class="container">
+          <p id="resultsCount" class="browseResults__count"></p>
+
+          <div class="browseResults__grid" id="resultsGrid"></div>
+
+          <!-- Empty State -->
+          <div class="browseResults__empty" id="emptyState" hidden>
+            <p>No recipes found matching your criteria.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__content">
+        <p class="footer__text">© <span id="year"></span> CookBook on E</p>
+      </div>
+    </footer>
+
+    <!-- RECIPE CARD TEMPLATE -->
+    <template id="browse-card-template">
+      <article class="recipeCard">
+        <img class="recipeCard__img" alt="" />
+        <div class="recipeCard__info">
+          <h3 class="recipeCard__title"></h3>
+          <p class="recipeCard__meta"></p>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
