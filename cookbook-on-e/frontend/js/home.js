@@ -15,7 +15,9 @@ const featuredTemplate = qs("#featured-template");
 const popularTemplate = qs("#popular-template");
 
 // Backend base
-const API_BASE = "/api/meals";
+const API_BASE = window.location.hostname.includes("onrender.com")
+  ? "https://pantrypilot-5l55.onrender.com/api/meals"
+  : "/api/meals";
 
 // Search bar navigation
 searchForm.addEventListener("submit", (e) => {
