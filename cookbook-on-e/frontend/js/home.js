@@ -1,5 +1,5 @@
 // frontend/js/home.js
-import { qs, createEl } from "./utils.js";
+import { qs, createEl, fetchJSON } from "./utils.js";
 
 // DOM Targets
 const searchForm = qs("#searchForm");
@@ -24,13 +24,6 @@ searchForm.addEventListener("submit", (e) => {
   if (!q) return;
   window.location.href = `./browse.html?q=${encodeURIComponent(q)}`;
 });
-
-// Fetch helpers
-async function fetchJSON(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.statusText}`);
-  return res.json();
-}
 
 // Render categories
 async function renderCategories() {

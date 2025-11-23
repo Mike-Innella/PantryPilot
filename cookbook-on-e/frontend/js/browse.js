@@ -1,5 +1,5 @@
 // frontend/js/browse.js
-import { qs, createEl } from "./utils.js";
+import { qs, createEl, debounce, fetchJSON } from "./utils.js";
 
 // DOM Targets
 const filtersForm = qs("#filtersForm");
@@ -19,22 +19,6 @@ const API_BASE = "/api/meals";
 // Request cancellation + sequencing
 let activeController = null;
 let requestSeq = 0;
-
-// Debounce (timer scoped to the debounced function)
-function debounce(fn, delay = 300) {
-  let timerId = null;
-  return (...args) => {
-    clearTimeout(timerId);
-    timerId = setTimeout(() => fn(...args), delay);
-  };
-}
-
-// Fetch helpers (supports aborting)
-async function fetchJSON(url, signal) {
-  const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.statusText}`);
-  return res.json();
-}
 
 // Read query params from URL (q = search, c = category)
 function getBrowseParams() {
@@ -199,7 +183,7 @@ async function loadMeals() {
     if (activeController) activeController.abort();
     activeController = new AbortController();
 
-    const data = await fetchJSON(endpoint, activeController.signal);
+    const data = await fetchJSON(endpoint, { signal: activeController.signal });
 
     if (seq !== requestSeq) return;
 
@@ -231,7 +215,7 @@ function attachEventListeners() {
   if (listenersAttached) return;
   listenersAttached = true;
 
-  const debouncedLoadMeals = debounce(loadMeals, 750);
+  const debouncedLoadMeals = debounce(loadMeals, 700);
 
   searchInput.addEventListener("input", debouncedLoadMeals);
   filtersForm?.addEventListener("submit", (e) => {

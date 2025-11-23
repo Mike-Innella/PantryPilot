@@ -33,6 +33,18 @@ export function createEl(tag, className = null, text = null) {
   return el;
 }
 
+/**
+ * Fetch JSON with optional options (e.g., signal)
+ * @param {string} url
+ * @param {RequestInit} [options]
+ * @returns {Promise<any>}
+ */
+export async function fetchJSON(url, options = {}) {
+  const res = await fetch(url, options);
+  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.statusText}`);
+  return res.json();
+}
+
 /** Read a query parameter from URL
  * @param {string} key
  * @returns {string|null}
