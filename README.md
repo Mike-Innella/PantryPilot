@@ -1,89 +1,60 @@
-# Mini-Project-1
+# PantryPilot — Mini Project 1
 
-This is the first major coding project designed to consolidate everything learned in Modules 1 - 4: HTML, CSS, JavaScript, Fetch, Axios, Bootstrap
+PantryPilot is a multi-page recipe explorer that lets you search meals, filter by category, and grab a random recipe. The frontend is static HTML/CSS/JS, and the backend is a small Express proxy that serves MealDB data as JSON.
 
-## Overview
+## Features
+- Home: hero search, category grid, featured random meal, popular recipes.
+- Browse: live search, category filter, A–Z/Z–A sort, sticky filter bar, empty state.
+- Random: “Get Random Recipe” button with dice hover animation, tags, external links.
+- Shared: reusable recipe cards, semantic structure, query-driven navigation.
+- Responsive helpers: Bootstrap grid/utility classes layered under custom CSS (design stays custom).
+- Mobile-friendly: burger menu nav, stacked search bar on small screens, auto-fit grids for cards/filters.
 
-This is the first of three Mini Projects that will be conducted over the course. This first one is designed to consolidate everything learned in **Modules 1 - 4**. You'll build a small web application that demonstrates your ability to combine **HTML**, **CSS**, and **JavaScript** to create a functional, interactive, and visually appealing website.
+## Tech Stack
+- Frontend: vanilla JS, semantic HTML, CSS (globals + per-page files), template cloning, debounced inputs.
+- Responsive layer: Bootstrap 5 utilities for layout/grid; custom CSS remains the visual source of truth.
+- Navigation: lightweight JS toggle (`nav.js`) for mobile menu.
+- Backend: Node + Express, Axios proxy to https://www.themealdb.com.
+- API routes: `/api/meals`, `/api/meals/categories`, `/api/meals/search?q`, `/api/meals/by-category?c`, `/api/meals/random`, `/api/meals/:id`.
 
-A good reference to the scope and structure of this project can be found in **Module 4: Lab 10: Web-E-Commerce** _Module 4 slide 91_.
+## Project Structure
+```
+.
+└── cookbook-on-e/
+    ├── backend/
+    │   ├── server.js
+    │   ├── routes/meals.js
+    │   ├── package.json
+    │   └── package-lock.json
+    └── frontend/
+        ├── index.html
+        ├── browse.html
+        ├── random.html
+        ├── css/
+        │   ├── globals.css
+        │   ├── home.css
+        │   ├── browse.css
+        │   └── random.css
+        └── js/
+            ├── home.js
+            ├── browse.js
+            ├── random.js
+            └── utils.js
+```
 
-Your project should demonstrate creativity, solid front-end development practices, and the ability to connect and present data from an external or internal source.
+## Running Locally
+1) Start backend (serves API + static frontend):
+```
+cd cookbook-on-e/backend
+npm install
+npm run dev
+```
+2) Open http://localhost:3000 to use the app.
 
-## Project Goals
+## Data Flow
+- Frontend requests MealDB data through the Express proxy (Axios).
+- Responses are normalized and rendered into templates (cards, hero, grids).
+- URL params drive browse filters/search; random page accepts `?id=` for deep links.
 
-Your web app should:
-
-- Include **multiple pages** with consistent navigation
-- Demonstrate **semantic HTML structure**
-- Apply **CSS styling** using classes, IDs, and layout tools
-- Fetch and display **relevant data** from an external or local JSON file
-- Incorporate **JavaScript interactivity** and DOM manipulation
-- Use at least one **external tool or library** (e.g. Bootstrap, Axios, Chart.js)
-- Be version-controlled using **Git** with meaningful commits and branches
-- Be clearly explained during a **5 - 10 minute presentation**
-
-## Presentation Goals
-
-During your presentation, address the following:
-
-1. What was your **requirements gathering and design process**? Was it useful or successful?
-2. Provide a **high-level overview** of your application and its features.
-3. Describe your **data flow**:
-   - Where does your data come from (external/internal APIs or local JSON)?
-   - How is it processed and displayed?
-   - How does the user interact with it?
-4. What **JavaScript techniques** have you used?  
-   (e.g., objects, arrays, DOM functions, loops, functions)
-5. What **external tools or libraries** have you used?  
-   (e.g., Bootstrap, Axios, Chart.js) — How and why did you choose them?
-6. What **HTML elements** did you include?  
-   (e.g., tables, forms, lists, videos, images, navigation menus)
-7. What **CSS features** have you applied?  
-   (e.g., animations, colors, backgrounds, fonts, Flexbox, Grid)
-8. What challenges did you face, and how did you solve them?
-9. How might you **extend or improve** your application in the future?
-
-## Minimum Viable Project (MVP)
-
-Your project must include:
-
-- [ ] A **design plan** (wireframe, sketch, or brief description of layout and navigation)
-- [ ] At least **three distinct pages** connected by clear navigation
-- [ ] Use of **semantic HTML tags** (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, etc.)
-- [ ] Use of **classes and IDs** for styling and structure
-- [ ] **Fetched data** displayed on the page using `fetch()` or `Axios`
-- [ ] Integration of at least one **Bootstrap element or class**
-- [ ] Proper **Git version control** (meaningful commits, repository hosted on GitHub, distinct branches)
-- [ ] Minimum 2 Branches, merged into **main** via **Pull Requests**
-- [ ] A **5–10 minute presentation** explaining your app, process, and code
-
-## Optional Enhancements (Stretch Goals)
-
-Not required, but these can elevate your project:
-
-- Responsive design using media queries
-- More advanced interactivity (search, sort, or filters)
-- Custom CSS animations or transitions
-- Additional data visualizations (charts, graphs, etc.)
-- Deployment to GitHub Pages or Netlify
-- Use of icons, fonts, or external APIs for improved presentation
-
-## Rubric
-
-| Category                 | Description                                                                    |
-| ------------------------ | ------------------------------------------------------------------------------ |
-| **Business Context**     | Clear explanation of the app’s purpose, target audience, and problem it solves |
-| **Presentation Quality** | Engaging, well-structured, 5–10 minutes, effectively demonstrates project      |
-| **Code Quality**         | Clean, well-commented, semantic HTML, organized CSS, functional JavaScript     |
-| **Functionality**        | App runs without errors, features work as intended, data displays correctly    |
-| **Use of Tools**         | Effective use of Git, external libraries, and Bootstrap integration            |
-| **Documentation**        | README includes setup instructions, description, and contributor info          |
-
-## Tips for Success
-
-- Commit **early and often** to Git with meaningful messages
-- Keep your **scope realistic** — focus on quality and polish over quantity
-- Check your code for **accessibility and semantics**
-- Practice your **presentation** to stay within the time limit
-- Have fun — creativity counts
+## Future Ideas
+- Full recipe detail page, favorites, nutrition info, dark mode, more filters.
