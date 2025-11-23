@@ -9,6 +9,7 @@
     />
     <link rel="stylesheet" href="./css/globals.css" />
     <link rel="stylesheet" href="./css/browse.css" />
+    <script src="./js/nav.js" defer></script>
     <script src="./js/browse.js" type="module" defer></script>
     <title>Browse Recipes - PantryPilot</title>
   </head>
@@ -18,6 +19,14 @@
     <header class="header">
       <nav class="nav container">
         <a class="nav__logo" href="index.html">PantryPilot</a>
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
         <ul class="nav__links">
           <li><a class="nav__link" href="index.html">Home</a></li>
           <li><a class="nav__link nav__link--active" href="browse.html">Browse Recipes</a></li>
