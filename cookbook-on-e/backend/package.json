@@ -1,7 +1,7 @@
 {
-  "name": "cookbook-on-e-backend",
+  "name": "pantrypilot-backend",
   "version": "1.0.0",
-  "description": "Express backend for Cookbook-on-E application",
+  "description": "Express backend for PantryPilot application",
   "type": "module",
   "main": "server.js",
   "scripts": {

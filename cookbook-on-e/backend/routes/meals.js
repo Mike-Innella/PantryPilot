@@ -63,6 +63,16 @@ router.get("/by-category", async (req, res) => {
   }
 });
 
+// default browse list (all meals)
+router.get("/", async (req, res) => {
+  try {
+    const data = await proxyFetch("search.php?s=");
+    res.json(data);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // router by ID endpoint
 router.get("/:id", async (req, res) => {
   const { id } = req.params;
