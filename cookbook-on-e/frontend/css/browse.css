@@ -39,8 +39,8 @@
 }
 
 .filters__form {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
   gap: var(--gap-2);
 }
 
@@ -80,8 +80,13 @@
 
 .browseResults__grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
   gap: var(--gap-4);
+  align-items: start;
+}
+
+.browseResults__grid > * {
+  width: 100%;
 }
 
 .browseResults__empty {

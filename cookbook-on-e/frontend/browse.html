@@ -3,8 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
     <link rel="stylesheet" href="./css/globals.css" />
     <link rel="stylesheet" href="./css/browse.css" />
+    <script src="./js/nav.js" defer></script>
     <script src="./js/browse.js" type="module" defer></script>
     <title>Browse Recipes - PantryPilot</title>
   </head>
@@ -14,6 +19,14 @@
     <header class="header">
       <nav class="nav container">
         <a class="nav__logo" href="index.html">PantryPilot</a>
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
         <ul class="nav__links">
           <li><a class="nav__link" href="index.html">Home</a></li>
           <li><a class="nav__link nav__link--active" href="browse.html">Browse Recipes</a></li>
@@ -60,8 +73,8 @@
             <div class="filters__group">
               <label class="srOnly" for="sortSelect">Sort recipes</label>
               <select id="sortSelect" class="filters__select">
-                <option value="A-Z">Sort: A–Z</option>
-                <option value="Z-A">Sort: Z–A</option>
+                <option value="A-Z">Sort: A - Z</option>
+                <option value="Z-A">Sort: Z - A</option>
               </select>
             </div>
           </form>
@@ -73,7 +86,10 @@
         <div class="container">
           <p id="resultsCount" class="browseResults__count"></p>
 
-          <div class="browseResults__grid" id="resultsGrid"></div>
+          <div
+            class="browseResults__grid row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4"
+            id="resultsGrid"
+          ></div>
 
           <!-- Empty State -->
           <div class="browseResults__empty" id="emptyState" hidden>
@@ -92,7 +108,7 @@
 
     <!-- RECIPE CARD TEMPLATE -->
     <template id="browse-card-template">
-      <article class="recipeCard">
+      <article class="recipeCard col">
         <img class="recipeCard__img" alt="" />
         <div class="recipeCard__info">
           <h3 class="recipeCard__title"></h3>
