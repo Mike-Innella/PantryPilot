@@ -1,5 +1,5 @@
 // frontend/js/random.js
-import { qs, createEl } from "./utils.js";
+import { qs, createEl, fetchJSON } from "./utils.js";
 
 // DOM Targets
 const randomBtn = qs("#randomBtn");
@@ -12,13 +12,6 @@ const randomTemplate = qs("#random-template");
 
 // Backend base
 const API_BASE = "/api/meals";
-
-// Simple fetch helper
-async function fetchJSON(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.statusText}`);
-  return res.json();
-}
 
 // Set footer year
 function setYear() {

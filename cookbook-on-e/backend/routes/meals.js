@@ -1,17 +1,21 @@
 // routes/meals.js
 import express from "express";
+import axios from "axios";
 const router = express.Router();
 
 // BASE_URL
 const BASE_URL = "https://www.themealdb.com/api/json/v1/1/";
 
+// axios client
+const api = axios.create({
+  baseURL: BASE_URL,
+  timeout: 10_000,
+});
+
 // async fetch helper function
 async function proxyFetch(endpoint) {
-  const response = await fetch(`${BASE_URL}${endpoint}`);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch from ${BASE_URL}${endpoint}`);
-  }
-  return response.json();
+  const { data } = await api.get(endpoint);
+  return data;
 }
 
 // router categories endpoint
