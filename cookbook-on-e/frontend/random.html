@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Recipe - PantryPilot</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/random.js" type="module" defer></script>
+  </head>
+
+  <body>
+    <!-- Header / Navigation -->
+    <header class="header">
+      <nav class="nav container">
+        <a class="nav__logo" href="index.html">PantryPilot</a>
+        <ul class="nav__links">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="browse.html">Browse Recipes</a></li>
+          <li>
+            <a class="nav__link nav__link--active" href="random.html">
+              Random Recipe
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Random Hero -->
+      <section class="randomHero" aria-labelledby="randomHeroTitle">
+        <div class="container randomHero__content">
+          <h1 id="randomHeroTitle" class="randomHero__title">Surprise Me</h1>
+          <p class="randomHero__subtitle">
+            Get a randomly selected meal and discover something new to cook!
+          </p>
+          <button class="randomHero__btn" id="randomBtn" type="button">
+            Get Random Recipe 🎲
+          </button>
+        </div>
+      </section>
+
+      <!-- Random Result -->
+      <section class="randomResult" aria-labelledby="randomResultTitle">
+        <div class="container">
+          <h2 id="randomResultTitle" class="section__title">
+            Your Random Selection
+          </h2>
+
+          <!-- Random Meal Card -->
+          <article class="randomCard" id="randomMeal">
+            <div class="randomCard__wrapper">
+              <div class="randomCard__imgWrapper">
+                <img class="randomCard__img" src="" alt="" />
+              </div>
+
+              <div class="randomCard__content">
+                <div class="randomCard__tags"></div>
+
+                <h3 class="randomCard__title">Random Meal Title</h3>
+
+                <p class="randomCard__meta">Category • Area</p>
+
+                <p class="randomCard__desc">
+                  A short description of the meal will go here once we wire up
+                  JS.
+                </p>
+
+                <div class="randomCard__actions">
+                  <a
+                    class="randomCard__link"
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    View Full Recipe →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Empty state -->
+          <div class="randomResult__empty" id="randomEmpty">
+            Click “Get Random Recipe” to pull something tasty.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__content">
+        <p class="footer__text">© <span id="year"></span> PantryPilot</p>
+      </div>
+    </footer>
+
+    <!-- RANDOM MEAL TEMPLATE -->
+    <template id="random-template">
+      <div class="randomCard__wrapper">
+        <div class="randomCard__imgWrapper">
+          <img class="randomCard__img" alt="" />
+        </div>
+
+        <div class="randomCard__content">
+          <div class="randomCard__tags"></div>
+          <h3 class="randomCard__title"></h3>
+          <p class="randomCard__meta"></p>
+          <p class="randomCard__desc"></p>
+
+          <div class="randomCard__actions">
+            <a class="randomCard__link" href="#" target="_blank" rel="noopener">
+              View Full Recipe →
+            </a>
+          </div>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>

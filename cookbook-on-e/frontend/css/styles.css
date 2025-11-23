@@ -582,3 +582,145 @@ a {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* Random Page */
+
+/* Random Hero */
+.randomHero {
+  background: linear-gradient(135deg, #7fa68a 0%, #9bbca4 50%, #e6efe8 100%);
+  padding: 10rem 0;
+}
+
+.randomHero__content {
+  text-align: center;
+  display: grid;
+  gap: var(--gap-3);
+}
+
+.randomHero__title {
+  font-size: 5rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.125rem;
+}
+
+.randomHero__subtitle {
+  font-size: 2.5rem;
+  color: #ffffff;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.randomHero__btn {
+  justify-self: center;
+  padding: 1.5rem 3rem;
+  background: var(--color-primary-dark);
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 900;
+  border: none;
+  border-radius: 999rem;
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.randomHero__btn:hover {
+  background: var(--color-primary);
+  transform: translateY(-0.25rem);
+}
+
+/* Result Section */
+.randomResult {
+  padding: 8rem 0;
+}
+
+#randomResultTitle {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin-bottom: var(--gap-4);
+  text-align: center;
+  letter-spacing: 0.125rem;
+}
+
+.randomResult__empty {
+  text-align: center;
+  padding: 8rem 0;
+  font-size: 2.5rem;
+  color: var(--color-text-soft);
+}
+
+/* Random Meal Card (styled like your featuredCard) */
+.randomCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-med);
+  display: none; /* JS will flip this on */
+}
+
+.randomCard__wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.randomCard__img {
+  width: 100%;
+  height: 40rem;
+  object-fit: cover;
+}
+
+.randomCard__content {
+  padding: var(--gap-5);
+  display: grid;
+  gap: var(--gap-2);
+}
+
+.randomCard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-1);
+}
+
+.randomCard__title {
+  font-size: 3rem;
+  font-weight: 900;
+}
+
+.randomCard__meta {
+  font-size: 2rem;
+  color: var(--color-text-soft);
+  font-weight: 700;
+}
+
+.randomCard__desc {
+  font-size: 2rem;
+  color: var(--color-text-soft);
+}
+
+.randomCard__actions {
+  margin-top: var(--gap-2);
+}
+
+.randomCard__link {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--color-primary-dark);
+  transition: color 120ms ease;
+}
+
+.randomCard__link:hover {
+  color: var(--color-primary);
+}
+
+/* Responsive */
+@media (min-width: 96rem) {
+  .randomCard__wrapper {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .randomCard__img {
+    height: 100%;
+    min-height: 40rem;
+  }
+}
