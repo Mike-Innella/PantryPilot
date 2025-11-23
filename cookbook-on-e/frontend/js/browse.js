@@ -2,6 +2,7 @@
 import { qs, createEl } from "./utils.js";
 
 // DOM Targets
+const filtersForm = qs("#filtersForm");
 const searchInput = qs("#searchInput");
 const categorySelect = qs("#categorySelect");
 const sortSelect = qs("#sortSelect");
@@ -15,9 +16,22 @@ const browseCardTemplate = qs("#browse-card-template");
 // Backend base
 const API_BASE = "/api/meals";
 
-// Fetch helpers
-async function fetchJSON(url) {
-  const res = await fetch(url);
+// Request cancellation + sequencing
+let activeController = null;
+let requestSeq = 0;
+
+// Debounce (timer scoped to the debounced function)
+function debounce(fn, delay = 300) {
+  let timerId = null;
+  return (...args) => {
+    clearTimeout(timerId);
+    timerId = setTimeout(() => fn(...args), delay);
+  };
+}
+
+// Fetch helpers (supports aborting)
+async function fetchJSON(url, signal) {
+  const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.statusText}`);
   return res.json();
 }
@@ -27,7 +41,8 @@ function getBrowseParams() {
   const params = new URLSearchParams(window.location.search);
   return {
     q: (params.get("q") || "").trim(),
-    c: (params.get("c") || "All").trim()
+    c: (params.get("c") || "All").trim(),
+    sort: params.get("sort") || "A-Z",
   };
 }
 
@@ -55,7 +70,22 @@ function buildEndpoint(query, category) {
     return `${API_BASE}/by-category?c=${encodeURIComponent(category)}`;
   }
 
-  return "";
+  return API_BASE;
+}
+
+// Keep URL aligned with current filters
+function updateBrowseUrl(query, category, sort) {
+  const params = new URLSearchParams();
+
+  if (query) params.set("q", query);
+  if (category && category !== "All") params.set("c", category);
+  if (sort && sort !== "A-Z") params.set("sort", sort);
+
+  const newUrl = params.toString()
+    ? `browse.html?${params.toString()}`
+    : "browse.html";
+
+  window.history.replaceState({}, "", newUrl);
 }
 
 // Normalize backend meals into consistent shape for rendering
@@ -67,7 +97,7 @@ function normalizeMeals(data, selectedCategory) {
     title: meal.strMeal,
     image: meal.strMealThumb,
     category:
-      meal.strCategory || (selectedCategory !== "All" ? selectedCategory : "")
+      meal.strCategory || (selectedCategory !== "All" ? selectedCategory : ""),
   }));
 }
 
@@ -100,7 +130,9 @@ function renderMeals(meals) {
     return;
   }
 
-  resultsCount.textContent = `${meals.length} recipe${meals.length === 1 ? "" : "s"}`;
+  resultsCount.textContent = `${meals.length} recipe${
+    meals.length === 1 ? "" : "s"
+  }`;
 
   meals.forEach((meal) => {
     if (browseCardTemplate) {
@@ -155,24 +187,37 @@ async function loadMeals() {
   const category = categorySelect.value;
   const sort = sortSelect.value;
 
+  updateBrowseUrl(query, category, sort);
+
   const endpoint = buildEndpoint(query, category);
+  const seq = ++requestSeq;
 
   resultsGrid.innerHTML = "Loading recipes...";
   emptyState.hidden = true;
 
-  if (!endpoint) {
-    resultsGrid.innerHTML = "";
-    resultsCount.textContent = "";
-    emptyState.hidden = false;
-    return;
-  }
-
   try {
-    const data = await fetchJSON(endpoint);
-    const meals = normalizeMeals(data, category);
+    if (activeController) activeController.abort();
+    activeController = new AbortController();
+
+    const data = await fetchJSON(endpoint, activeController.signal);
+
+    if (seq !== requestSeq) return;
+
+    let meals = normalizeMeals(data, category);
+
+    if (query) {
+      const qLower = query.toLowerCase();
+      meals = meals.filter((m) => m.title.toLowerCase().includes(qLower));
+    }
+
+    if (category && category !== "All") {
+      meals = meals.filter((m) => m.category === category);
+    }
+
     const sortedMeals = sortMeals(meals, sort);
     renderMeals(sortedMeals);
   } catch (err) {
+    if (err.name === "AbortError") return;
     console.error(err);
     resultsGrid.innerHTML = "";
     resultsCount.textContent = "";
@@ -181,8 +226,18 @@ async function loadMeals() {
 }
 
 // Wire UI changes to reload meals
+let listenersAttached = false;
 function attachEventListeners() {
-  searchInput.addEventListener("input", loadMeals);
+  if (listenersAttached) return;
+  listenersAttached = true;
+
+  const debouncedLoadMeals = debounce(loadMeals, 750);
+
+  searchInput.addEventListener("input", debouncedLoadMeals);
+  filtersForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    loadMeals();
+  });
   categorySelect.addEventListener("change", loadMeals);
   sortSelect.addEventListener("change", loadMeals);
 }
@@ -196,6 +251,7 @@ async function initBrowse() {
 
     if (params.q) searchInput.value = params.q;
     if (params.c) categorySelect.value = params.c;
+    if (params.sort) sortSelect.value = params.sort;
 
     attachEventListeners();
     loadMeals();
