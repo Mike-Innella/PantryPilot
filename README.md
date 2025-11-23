@@ -8,10 +8,12 @@ PantryPilot is a multi-page recipe explorer that lets you search meals, filter b
 - Random: “Get Random Recipe” button with dice hover animation, tags, external links.
 - Shared: reusable recipe cards, semantic structure, query-driven navigation.
 - Responsive helpers: Bootstrap grid/utility classes layered under custom CSS (design stays custom).
+- Mobile-friendly: burger menu nav, stacked search bar on small screens, auto-fit grids for cards/filters.
 
 ## Tech Stack
 - Frontend: vanilla JS, semantic HTML, CSS (globals + per-page files), template cloning, debounced inputs.
 - Responsive layer: Bootstrap 5 utilities for layout/grid; custom CSS remains the visual source of truth.
+- Navigation: lightweight JS toggle (`nav.js`) for mobile menu.
 - Backend: Node + Express, Axios proxy to https://www.themealdb.com.
 - API routes: `/api/meals`, `/api/meals/categories`, `/api/meals/search?q`, `/api/meals/by-category?c`, `/api/meals/random`, `/api/meals/:id`.
 
