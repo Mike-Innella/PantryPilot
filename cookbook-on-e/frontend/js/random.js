@@ -11,9 +11,11 @@ const yearSpan = qs("#year");
 const randomTemplate = qs("#random-template");
 
 // Backend base
-const API_BASE = window.location.hostname.includes("onrender.com")
-  ? "https://pantrypilot-5l55.onrender.com/api/meals"
-  : "/api/meals";
+const API_BASE =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "/api/meals"
+    : "https://pantrypilot-5l55.onrender.com/api/meals";
 
 // Set footer year
 function setYear() {

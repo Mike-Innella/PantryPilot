@@ -56,6 +56,7 @@ npm run dev
 - Frontend JS auto-selects API base:
   - On Render: https://pantrypilot-5l55.onrender.com/api/meals
   - Local: /api/meals (served by the local backend)
+  - Vercel frontend: points to the Render API base
 
 ## Deployment Notes
 - Render app: https://pantrypilot-5l55.onrender.com
