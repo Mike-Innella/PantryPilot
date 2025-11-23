@@ -51,6 +51,20 @@ npm run dev
 ```
 2) Open http://localhost:3000 to use the app.
 
+## Running on Render
+- Deployed frontend/backed at: https://pantrypilot-5l55.onrender.com
+- Frontend JS auto-selects API base:
+  - On Render: https://pantrypilot-5l55.onrender.com/api/meals
+  - Local: /api/meals (served by the local backend)
+
+## Deployment Notes
+- Render app: https://pantrypilot-5l55.onrender.com
+- Backend/Frontend served from the same Render service (API base: https://pantrypilot-5l55.onrender.com/api/meals).
+- Vercel static frontend (points to Render API): https://pantry-pilot-plum.vercel.app/
+- Frontend auto-detects host: on Vercel it hits the Render API base; locally it falls back to `/api/meals`.
+- No build step required (static frontend + Node backend).
+- Environment: Node 18+ with Axios + Express.
+
 ## Data Flow
 - Frontend requests MealDB data through the Express proxy (Axios).
 - Responses are normalized and rendered into templates (cards, hero, grids).
